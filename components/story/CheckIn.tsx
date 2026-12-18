@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { dots } from '@/lib/dots/store'
+import { N } from '@/lib/dots/util'
 import { Reveal, Title } from '../Reveal'
 import { Rich } from '../Rich'
 import { TextLink } from '../TextLink'
@@ -12,8 +13,9 @@ export function CheckIn() {
   const count = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
+    // A share, not a head count. The five who miss a punch keep it at 99%.
     dots.onCount = (n) => {
-      if (count.current) count.current.textContent = n.toLocaleString('en')
+      if (count.current) count.current.textContent = `${Math.floor((n / N) * 100)}%`
     }
     return () => {
       dots.onCount = null
@@ -24,7 +26,7 @@ export function CheckIn() {
     <section ref={ref} className="scene checkin" id="ess" data-scene="checkin" data-from={520} data-to={570} style={{ '--len': 2.4 } as React.CSSProperties}>
       <div className="pin">
         <div className="copy">
-          <Title>At nine, a thousand people check in.</Title>
+          <Title>At nine, the whole company checks in.</Title>
           <Reveal delay={0.25}>
             <Rich>
               They do it on ESS, the employee platform I build and own at TallyMarks Consulting (TMC). A QR code or a location, one tap, and the day has started, in Pakistan and in Saudi Arabia.
@@ -45,7 +47,7 @@ export function CheckIn() {
         <div className="stage-box">
           <div className="stage" data-stage />
           <p className="counter" aria-hidden>
-            <span ref={count}>0</span> of 1,000 checked in
+            <span ref={count}>0%</span> checked in
           </p>
         </div>
         <p className="tag" data-label="missed">

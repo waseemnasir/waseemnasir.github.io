@@ -134,14 +134,14 @@ export const projects: Project[] = [
   {
     slug: 'ess',
     name: 'ESS',
-    line: 'The HR platform 1,000+ people use at TMC',
+    line: 'The HR platform used company-wide at TMC',
     context: 'TMC, in production',
     role: 'I build and own it',
     stack: ['React 19', 'TypeScript', 'Flask', 'MySQL', 'PostgreSQL', 'Odoo', 'Gemini', 'MCP'],
     results: [
       { value: '~70%', label: 'less manual HR work' },
       { value: '~50%', label: 'less time waiting for approvals' },
-      { value: '1,000+', label: 'check-ins a day' },
+      { value: '6', label: 'approval workflows' },
       { value: '5', label: 'platforms behind one sign-on' },
     ],
     body: [
@@ -282,7 +282,7 @@ export const jobs = [
     title: 'Senior software engineer',
     when: 'January 2025 to now',
     points: [
-      'Build and own ESS, the HR platform for 1,000+ employees in Pakistan and Saudi Arabia.',
+      'Build and own ESS, the HR platform used company-wide in Pakistan and Saudi Arabia.',
       'Led the move from QuickBooks to Odoo ERP.',
       'Put AI into daily use: a resume search, an MCP server, and the web client for Neo, an HR assistant with voice calls.',
       'Brought IoT sensor data into Twinit, TMC’s digital-twin platform, and automated work in n8n.',
