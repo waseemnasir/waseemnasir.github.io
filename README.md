@@ -18,7 +18,7 @@ On Windows, stop the preview before building again, or the build cannot replace 
 | What | Where |
 | --- | --- |
 | Skills, projects, jobs, awards, links, email, phone | `lib/content.ts` |
-| The CV that people download | `public/Waseem-Nasir-CV.pdf`. Replace the file and keep the name |
+| The CV that people download | `cv/cv.html`. Run `npm run cv` to print it to `public/Waseem-Nasir-CV.pdf` (needs Chrome or Edge) |
 | What the tooltips explain | `glossary` in `lib/content.ts`. A word is explained wherever it appears. Words in `basics` are explained in the CV's tool lists only |
 | The text of each scene | `components/story/` |
 | Colours, type and spacing | `app/globals.css` |

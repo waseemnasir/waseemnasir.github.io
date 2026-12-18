@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<!-- The CV that the site offers for download. `npm run cv` prints it to public/Waseem-Nasir-CV.pdf. -->
+<html lang="en"><head><meta charset="utf-8"><title>Waseem Nasir - CV</title>
+<style>
+@page { size: Letter; margin: 0.42in 0.55in; }
+* { box-sizing: border-box; }
+body { font-family: Calibri, Carlito, "Segoe UI", sans-serif; font-size: 9.6pt; line-height: 1.2; color: #000; margin: 0; }
+h1 { font-size: 19pt; font-weight: bold; text-align: center; margin: 0 0 2pt; letter-spacing: 0.6pt; }
+.tag { text-align: center; font-size: 10pt; margin: 0 0 1pt; }
+.contact { text-align: center; font-size: 9.4pt; margin: 0; }
+h2 { font-size: 10.4pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.3pt;
+     margin: 6.5pt 0 2.5pt; padding-bottom: 1pt; border-bottom: 1px solid #000; }
+p { margin: 0 0 2pt; text-align: justify; }
+ul { margin: 1pt 0 0; padding-left: 14pt; }
+li { margin-bottom: 1.1pt; break-inside: avoid; page-break-inside: avoid; }
+.jobhead { display: flex; justify-content: space-between; margin-top: 4.5pt; }
+.jobhead.first { margin-top: 1pt; }
+.jobhead b { font-size: 10.3pt; }
+.jobsub { display: flex; justify-content: space-between; font-style: italic; }
+.skill { margin-bottom: 2.4pt; break-inside: avoid; }
+.used { display: block; font-style: italic; color: #333; }
+.proj { margin-top: 3pt; break-inside: avoid; }
+.proj.first { margin-top: 1pt; }
+.stack { font-style: italic; color: #333; }
+.edurow { display: flex; justify-content: space-between; }
+.awards li, .certs li { font-weight: bold; }
+a { color: inherit; text-decoration: none; }
+.nw { white-space: nowrap; }
+body { font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0; }
+</style></head><body>
+
+<h1>WASEEM NASIR</h1>
+<div class="tag"><b>Senior <span class="nw">Full-Stack</span> Software Engineer</b></div>
+<div class="tag">React &nbsp;|&nbsp; React Native &nbsp;|&nbsp; Next.js &nbsp;|&nbsp; Angular &nbsp;|&nbsp; Node.js &nbsp;|&nbsp; Python (Flask, FastAPI) &nbsp;|&nbsp; Java (Spring Boot)</div>
+<div class="tag">SQL (PostgreSQL, MySQL) &nbsp;|&nbsp; NoSQL (MongoDB) &nbsp;|&nbsp; Generative AI &amp; RAG &nbsp;|&nbsp; AWS &amp; Docker</div>
+<div class="contact">Lahore, Pakistan &nbsp;|&nbsp; <a href="tel:+923065502987">+92 306 5502987</a> &nbsp;|&nbsp; <a href="mailto:m.waseem.nasir1@gmail.com">m.waseem.nasir1@gmail.com</a></div>
+<div class="contact">Portfolio: <a href="https://waseemnasir.github.io">waseemnasir.github.io</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/waseemnasir">linkedin.com/in/waseemnasir</a> &nbsp;|&nbsp; <a href="https://github.com/waseemnasir">github.com/waseemnasir</a></div>
+
+<h2>Professional Summary</h2>
+<p>Senior <span class="nw">Full-Stack</span> Software Engineer with 5 years of experience building web, mobile, and <span class="nw">AI-powered</span> applications for companies in Pakistan, Saudi Arabia, Australia, and the USA. Works across the whole stack: React, Next.js, Angular, and React Native (Android &amp; iOS) in front; Node.js, Python (Flask, FastAPI), and Java (Spring Boot) behind; SQL (PostgreSQL, MySQL) and NoSQL (MongoDB, Firebase Firestore) for data; Docker, GitHub Actions, and AWS to ship. <span class="nw">Hands-on</span> with Generative AI: LLM integration, RAG pipelines (chunking, embeddings, vector search, <span class="nw">re-ranking</span>), AI agents with tool calling, and Model Context Protocol (MCP); Claude Certified Architect &mdash; Foundations. Recent work includes an HR platform used by 1,000+ employees, a <span class="nw">QuickBooks-to-Odoo</span> ERP transition, Stripe payments that raised transaction volume by ~40%, <span class="nw">real-time</span> chat, and IoT dashboards.</p>
+
+<h2>Technical Skills and Where I Used Them</h2>
+<div class="skill"><b>Frontend:</b> React.js, Next.js, Angular, TypeScript, JavaScript, Vite, Redux Toolkit, Redux Persist, React Query, React Hook Form, Formik, Tailwind CSS, Material UI, Jest
+<span class="used">Used in: UPCOVER (insurance, Australia), CorckCRM (CRM, USA), SmartHire (AI hiring), <span class="nw">HM-Motors</span> (<span class="nw">e-commerce</span>), TAQL (chat platform)</span></div>
+<div class="skill"><b>Mobile:</b> React Native, Android &amp; iOS App Development, <span class="nw">Cross-Platform</span> Mobile Apps (single codebase), Reusable Mobile UI Components, REST API Integration (Axios)
+<span class="used">Used in: shopping apps for Android and iOS from one codebase at Softvalley</span></div>
+<div class="skill"><b>Backend:</b> Node.js, Express.js, Python (Flask, FastAPI, SQLAlchemy), Java (Spring Boot, Hibernate/JPA, JUnit), REST APIs, GraphQL, Microservices, System Design, JWT, WebSockets, Socket.io, Stripe
+<span class="used">Used in: Stripe payments for UPCOVER, IoT APIs and microservices for Twinit, live chat for <span class="nw">HM-Motors</span>, a Spring Boot <span class="nw">e-commerce</span> app</span></div>
+<div class="skill"><b>Databases:</b> SQL (PostgreSQL, MySQL), NoSQL (MongoDB, Firebase Firestore), Redis, Mongoose, Schema Design, Query Optimization
+<span class="used">Used in: SmartHire and Twinit (PostgreSQL), <span class="nw">HM-Motors</span> (MongoDB), Spring Boot app (MySQL), client products at TechClan (Firestore)</span></div>
+<div class="skill"><b>Generative AI &amp; LLMs:</b> LLM Integration (Claude, Gemini, OpenAI), LangChain, AI Chatbots &amp; Conversational AI, AI Agents &amp; Tool Calling, Model Context Protocol (MCP), Prompt Engineering, Structured Output, Streaming Responses (SSE), Voice Assistants
+<span class="used">Used in: Resume Assistant, the Neo HR chatbot with voice calls, an MCP server for AI agents, SmartHire</span></div>
+<div class="skill"><b>RAG &amp; Retrieval:</b> <span class="nw">Retrieval-Augmented</span> Generation (RAG), Document Loaders, Text Splitting &amp; Chunking, Embeddings, Vector Stores, Semantic Search, Retrievers, Cosine Similarity, <span class="nw">LLM-as-a-Judge</span> <span class="nw">Re-ranking</span>, AI Evaluation &amp; Guardrails
+<span class="used">Used in: Resume Assistant (candidate search for HR), SmartHire (resume-to-job matching)</span></div>
+<div class="skill"><b>DevOps &amp; Cloud:</b> AWS (CDK, CodePipeline, CodeDeploy, ECS Fargate, ECR), GCP, Firebase, Docker, Kubernetes, GitHub Actions CI/CD, n8n
+<span class="used">Used in: a <span class="nw">blue-green</span> deployment pipeline on AWS, CI/CD and n8n automations at TMC</span></div>
+<div class="skill"><b>Enterprise:</b> Odoo ERP, SSO (Azure AD / MSAL, Google OAuth), TOTP 2FA, Push Notifications (FCM), Webhooks, Cron Jobs, Agile / Scrum, Git, Jira, Figma, Cursor (AI code editor, 2 years)
+<span class="used">Used in: the move from QuickBooks to Odoo, sign-on for 5 platforms, an HR platform for 1,000+ employees</span></div>
+
+<h2>Professional Experience</h2>
+
+<div class="jobhead first"><b>TMC (TallyMarks Consulting)</b><b>Lahore, Pakistan</b></div>
+<div class="jobsub"><span>Senior Software Engineer (<span class="nw">Full-Stack</span>)</span><span>January 2025 &ndash; Present</span></div>
+<ul>
+<li>Build and own the <b>Employee <span class="nw">Self-Service</span> (ESS)</b> platform for <b>1,000+ employees</b> in Pakistan and Saudi Arabia: QR and <span class="nw">geo-tagged</span> attendance with <b>1,000+ daily <span class="nw">check-ins</span></b>, <b>6 approval workflows</b>, onboarding to offboarding, and payroll behind <b>TOTP 2FA</b>; cut manual HR work by <b>~70%</b> and approval time by <b>~50%</b>.</li>
+<li>Led TMC&rsquo;s <b>transition from QuickBooks to Odoo ERP</b> with scheduled <b>Odoo sync</b> jobs, and earned the <b class="nw">TMC Excellence Award &rsquo;26</b>.</li>
+<li>Built a <b>RAG Resume Assistant</b> for HR (resume <b>embeddings</b>, <b>cosine similarity</b>, <b><span class="nw">LLM-judge</span> <span class="nw">re-ranking</span></b>, <b>SSE streaming</b>), the web client for <b>Neo</b>, an <b>AI HR chatbot</b> with <b><span class="nw">real-time</span> voice calls</b> over WebSockets, and an <b>MCP server</b> that gives AI agents access to HR data.</li>
+<li>Delivered <b>AI certificate scoring</b>, <b>live polls with AI sentiment analysis</b> (Gemini), and AI resume extraction with PPTX/PDF export.</li>
+<li>Designed <b>RESTful APIs</b> and <b>microservices</b> for <b>IoT sensor data</b> in <b>Twinit</b>, TMC&rsquo;s <span class="nw">digital-twin</span> platform; automated workflows in <b>n8n</b>.</li>
+<li>Set up <b>SSO</b> (Azure AD, Google), a <span class="nw">sign-on</span> hub for <b>5 platforms</b>, <b>FCM push notifications</b>, and <b>CI/CD</b> (<b>GitHub Actions</b>, <b>Docker</b>).</li>
+<li>Review pull requests and mentor junior developers &mdash; awarded a <b>Certificate of Appreciation for Mentoring Initiatives</b>.</li>
+</ul>
+
+<div class="jobhead"><b>TechClan</b><b>Lahore, Pakistan</b></div>
+<div class="jobsub"><span>Software Engineer</span><span>December 2022 &ndash; January 2025</span></div>
+<ul>
+<li>Owned features <span class="nw">end-to-end</span> on client products with <b>Next.js</b> / <b>React.js</b> frontends and <b>Node.js</b> REST APIs (routing, validation, authentication, error handling).</li>
+<li>Implemented <b>Stripe</b> <span class="nw">end-to-end</span>: Stripe Elements on the client and webhook handlers syncing customer, payment, and policy records.</li>
+<li>Built responsive UIs from <b>Figma</b> with TypeScript, Material UI, Tailwind CSS, React Query, and React Hook Form; used <b>Redux Persist</b> to prevent session loss.</li>
+<li>Designed <b>Firebase Firestore</b> schemas, indexes, and security rules; built email flows with Node Mailer; wrote <b>Jest</b> unit tests and integration tests and reviewed PRs.</li>
+</ul>
+
+<div style="break-inside: avoid; page-break-inside: avoid;">
+<div class="jobhead"><b>Softvalley Software House</b><b>Lahore, Pakistan</b></div>
+<div class="jobsub"><span>Associate Software Engineer</span><span>January 2022 &ndash; December 2022</span></div>
+<ul>
+<li>Developed <b>MERN</b> <span class="nw">e-commerce</span> applications (MongoDB, Express.js, React.js, Node.js) with Redux state management and React Router.</li>
+<li>Built <span class="nw">cross-platform</span> <b>React Native</b> mobile apps for <b>Android</b> and <b>iOS</b> from a single codebase, with product browsing, cart, and checkout flows built from reusable screens and components.</li>
+<li>Integrated the <b>React.js</b> and <b>React Native</b> clients with the Express backend using <b>Axios</b>, handling loading, error states, and data sync across web and mobile.</li>
+<li>Built REST APIs with <b>JWT authentication</b> and designed <b>MongoDB</b> schemas with Mongoose for catalog, inventory, and orders.</li>
+</ul>
+</div>
+
+<h2>Selected Projects</h2>
+<div class="proj first"><b>SmartHire &mdash; <span class="nw">AI-Powered</span> Applicant Tracking System</b> (Client project) &nbsp;<span class="stack">React 19, FastAPI, PostgreSQL, LangChain, RAG</span></div>
+<ul>
+<li>Built an ATS with semantic <span class="nw">resume-to-JD</span> ranking and <b><span class="nw">RAG-based</span> candidate search</b> over resume embeddings with <b>LangChain</b>.</li>
+</ul>
+<div class="proj"><b>UPCOVER &mdash; Online Business Insurance Platform, Australia</b> &nbsp;<span class="stack">Next.js, TypeScript, Stripe, MUI</span></div>
+<ul>
+<li>Built Stripe payment flows (monthly/yearly plans, coupons), boosting transaction volume by ~40% and user retention by ~30%.</li>
+<li>Delivered a customer dashboard and <span class="nw">multi-step</span> application forms (~35% higher user satisfaction), cut admin workload by ~40%, and improved site speed by ~25%.</li>
+</ul>
+<div class="proj"><b>TMC ESS / ERP Suite &mdash; Enterprise HR Platform</b> (TMC, Production) &nbsp;<span class="stack">React 19, TypeScript, Flask, MySQL, PostgreSQL, Odoo, Gemini, MCP</span></div>
+<ul>
+<li>HR platform for 1,000+ employees with attendance, approvals, payroll behind 2FA, Odoo sync, and AI chatbots.</li>
+</ul>
+<div class="proj"><b>Twinit &mdash; <span class="nw">Digital-Twin</span> Platform</b> (TMC, Production) &nbsp;<span class="stack">Next.js, FastAPI, Python, PostgreSQL, IoT, Socket.io</span></div>
+<ul>
+<li><span class="nw">Full-stack</span> work on TMC&rsquo;s <span class="nw">digital-twin</span> platform: IoT sensor data ingestion, <span class="nw">real-time</span> dashboards, REST APIs, and microservices.</li>
+</ul>
+<div class="proj"><b>CorckCRM &mdash; CRM for Painting Businesses, USA</b> &nbsp;<span class="stack">Next.js, React.js, TypeScript, MUI</span></div>
+<ul>
+<li>Shipped appointment scheduling, <span class="nw">color-palette</span> customization, and <span class="nw">client-interaction</span> dashboards, reducing time to manage client interactions by ~30%.</li>
+</ul>
+<div class="proj"><b><span class="nw">HM-Motors</span> &mdash; <span class="nw">Full-Stack</span> MERN <span class="nw">E-Commerce</span> with <span class="nw">Real-Time</span> Chat</b> &nbsp;<span class="stack">React.js, Node.js, Express, MongoDB, Socket.io</span></div>
+<ul>
+<li>Built the platform <span class="nw">end-to-end</span> as a <b><span class="nw">full-stack</span> developer</b>: <b>React.js</b> frontend, <b>Node.js</b> / <b>Express</b> REST APIs, and <b>MongoDB</b> data models.</li>
+<li>Implemented <span class="nw">real-time</span> support chat (delivery and read receipts) and live inventory updates with <b>Socket.io</b>.</li>
+</ul>
+<div class="proj"><b><span class="nw">Blue-Green</span> CI/CD Pipeline on AWS</b> (Personal) &nbsp;<span class="stack">AWS CDK, CodePipeline, CodeDeploy, ECS Fargate, ECR, Docker</span></div>
+<ul>
+<li>Infrastructure as code with <b>AWS CDK</b>; <b>CodePipeline</b> with test and Docker build stages, a manual approval gate, and <b>blue/green</b> deployment to ECS Fargate.</li>
+</ul>
+<div class="proj"><b>Dipidi &mdash; <span class="nw">AI-Powered</span> Group Chat Platform</b> (Client project, contributor) &nbsp;<span class="stack">Next.js, React, TypeScript</span></div>
+<ul>
+<li>Contributed to an AI <span class="nw">group-chat</span> platform (FastAPI, LangChain, OpenAI) with plan detection and voice: built the initial <b>Next.js</b> app shell (layout, sidebar, top navbar, settings page, global styling).</li>
+</ul>
+<div class="proj"><b>TAQL &mdash; Chat, Survey &amp; Document Platform</b> (TMC, contributor) &nbsp;<span class="stack">Angular 19, TypeScript, SCSS, Socket.io</span></div>
+<ul>
+<li>Redesigned the chat component&rsquo;s theme (Angular, SCSS) and cleaned up UI code across the platform.</li>
+</ul>
+<div class="proj"><b><span class="nw">E-Commerce</span> Web Application</b> (Personal) &nbsp;<span class="stack">Java, Spring Boot, Hibernate/JPA, MySQL, React, JUnit</span></div>
+<ul>
+<li>Built a <span class="nw">full-stack</span> <span class="nw">e-commerce</span> app with <b>Java Spring Boot</b> REST APIs, <b>Hibernate/JPA</b> and <b>MySQL</b>, a <b>React</b> frontend, and <b>JUnit</b> unit tests: <span class="nw">sign-up</span> and login, catalog and search, cart, checkout and orders, and an admin panel.</li>
+</ul>
+
+<h2>Certifications</h2>
+<ul class="certs">
+<li><b>Claude Certified Architect &mdash; Foundations (<span class="nw">CCA-F</span>)</b> &mdash; Anthropic, May 2026</li>
+<li>Building with the Claude API &middot; Introduction to Model Context Protocol (MCP) &mdash; Anthropic, May 2026</li>
+<li>Claude Code in Action &middot; Introduction to Agent Skills &mdash; Anthropic, May 2026</li>
+<li>Yellow Belt Mastery &mdash; Project Matrix (AI Enablement Program) &mdash; TMC, Jul 2026</li>
+</ul>
+
+<h2>Awards</h2>
+<ul class="awards">
+<li><b>TMC Excellence Award</b> (2026) for the Odoo ERP transition and ESS platform</li>
+<li><b>New Emerging Talent</b> (2025) &middot; <b>AI Champ</b> (<span class="nw">CCA-F</span> cohort)</li>
+<li>Part of TMC&rsquo;s team for the <b>SAP Global Partner Award 2026</b> &mdash; Customer Transformation: Corporate.</li>
+</ul>
+
+<h2>Education</h2>
+<div class="edurow"><span><b>Bachelor of Science in Computer Science</b> &mdash; University of the Punjab, Lahore</span><span>2018 &ndash; 2022</span></div>
+
+</body></html>
