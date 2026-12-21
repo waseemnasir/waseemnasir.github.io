@@ -197,10 +197,10 @@ const groups: { at: RGB; coat: readonly [RGB, RGB] }[] = [
   { at: [0.58, 0.5, -0.16], coat: tones.sky }, // Python
   { at: [0.02, -0.12, 0.5], coat: tones.navy }, // Finance
   { at: [0.72, -0.28, 0.24], coat: tones.silver }, // Data
-  { at: [-0.2, -0.68, -0.28], coat: tones.green }, // SAP
+  { at: [-0.2, -0.68, -0.28], coat: tones.green }, // Sales
   { at: [-0.8, -0.26, -0.3], coat: tones.mint }, // Design
 ]
-const asks: RGB[] = [[-0.3, 0.16, 0.34], [0.66, 0.12, 0.05], [-0.36, -0.38, -0.2]]
+const asks: RGB[] = [[-0.3, 0.16, 0.34], [0.66, 0.12, 0.05]] // one per query in lib/content.ts
 const NEIGHBOURS = 12
 export const SHORTLIST = 5
 const cloud = new Float32Array(N * 3)

@@ -350,13 +350,6 @@ export const queries = [
     judged: [2, 3, 0, 1, 4],
     answer: 'The pipeline builder fits best. The Airflow engineer is close behind.',
   },
-  {
-    ask: 'Someone who can lead an SAP rollout',
-    short: 'SAP lead',
-    people: ['SAP support desk', 'SAP trainer', 'Led two SAP rollouts', 'SAP finance consultant', 'ERP project manager'],
-    judged: [3, 4, 0, 2, 1],
-    answer: 'One person has led two rollouts. The ERP project manager is worth a call too.',
-  },
 ]
 
 // What the tooltips say. A word is explained wherever it appears in the text, in

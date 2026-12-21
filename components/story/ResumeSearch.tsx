@@ -14,7 +14,7 @@ const steps = [
   'Near is not always right, so a second model reads the shortlist and re-ranks it.',
   'The answer streams back while it is still being written.',
 ]
-const groups = ['React', 'Python', 'Finance', 'Data', 'SAP', 'Design']
+const groups = ['React', 'Python', 'Finance', 'Data', 'Sales', 'Design']
 
 export function ResumeSearch() {
   const [q, setQ] = useState(0)

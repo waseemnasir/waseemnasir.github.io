@@ -145,15 +145,21 @@ h3 { font-size: clamp(1.8rem, 1.2rem + 1.7vw, 3rem); line-height: 1.1; }
   max-width: min(17.5rem, calc(100vw - 24px));
   padding: 0.6rem 0.85rem 0.62rem;
   border-radius: 0.75rem;
-  background: linear-gradient(#15122a, #100d20) padding-box, linear-gradient(120deg, #8bc344, #a855f7 62%, #6d4bd8) border-box;
+  /* Dark glass: what is behind shows through, blurred. */
+  background: linear-gradient(rgb(21 18 42 / 0.76), rgb(16 13 32 / 0.82));
+  -webkit-backdrop-filter: blur(14px) saturate(1.5);
+  backdrop-filter: blur(14px) saturate(1.5);
   border: 1px solid transparent;
   box-shadow: 0 14px 36px -12px rgb(40 16 80 / 0.55), 0 0 26px -8px rgb(168 85 247 / 0.45);
   color: #d5d9e6;
   font-size: 0.86rem;
   line-height: 1.42;
 }
-.tip-card::after, .tag > span::after { content: ''; position: absolute; left: var(--tip-x, 50%); bottom: -5px; width: 8px; height: 8px; margin-left: -4px; rotate: 45deg; background: #100d20; border: solid #9b5cf0; border-width: 0 1px 1px 0; }
-.tip-card[data-side='under']::after, .tag > span::after { bottom: auto; top: -5px; background: #15122a; border-width: 1px 0 0 1px; }
+/* The green-to-violet edge, drawn as a ring so the glass inside stays clear. */
+.tip-card::before, .tag > span::before { content: ''; position: absolute; inset: -1px; padding: 1px; border-radius: inherit; background: linear-gradient(120deg, #8bc344, #a855f7 62%, #6d4bd8); mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0); mask-clip: content-box, border-box; mask-composite: exclude; pointer-events: none; }
+/* The arrow shows only its outer half, so it does not darken the glass it touches. */
+.tip-card::after, .tag > span::after { content: ''; position: absolute; left: var(--tip-x, 50%); bottom: -4px; width: 8px; height: 8px; margin-left: -4px; rotate: 45deg; background: rgb(16 13 32 / 0.82); border: solid #9b5cf0; border-width: 0 1px 1px 0; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+.tip-card[data-side='under']::after, .tag > span::after { bottom: auto; top: -4px; background: rgb(21 18 42 / 0.76); border-width: 1px 0 0 1px; clip-path: polygon(0 0, 100% 0, 0 100%); }
 .tip-card[data-side='beside']::after { display: none; }
 .tip-head { display: block; margin-bottom: 0.1rem; color: #a6d267; font-size: 0.76rem; font-weight: 600; }
 .tip-head:empty { display: none; }
@@ -181,9 +187,10 @@ h3 { font-size: clamp(1.8rem, 1.2rem + 1.7vw, 3rem); line-height: 1.1; }
 /* Pinned scenes ----------------------------------------------------------------------------------------- */
 
 .scene { position: relative; z-index: 3; height: calc(var(--len) * 100vh); height: calc(var(--len) * 100svh); margin-top: 45vh; }
-.pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-columns: minmax(0, 4.7fr) minmax(0, 7.3fr); gap: clamp(1.5rem, 4.5vw, 5.5rem); align-items: center; padding: 4.6rem var(--gut) 5.6rem; }
+/* One row no taller than the window, so a stage shrinks before anything slides under the dock. */
+.pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-columns: minmax(0, 4.7fr) minmax(0, 7.3fr); grid-template-rows: minmax(0, 1fr); gap: clamp(1.5rem, 4.5vw, 5.5rem); align-items: center; padding: 4.6rem var(--gut) 5.6rem; }
 .pin h2 { font-size: clamp(2.1rem, min(1rem + 3.5vw, 9.4vh), 5rem); }
-.copy { max-width: 32em; }
+.copy { max-width: 32em; align-self: safe center; } /* if it ever runs long, the heading stays clear of the bar */
 .copy > p { max-width: 28em; }
 .copy h2 + p { margin-top: 1.1rem; }
 .copy p + p { margin-top: 0.8rem; }
@@ -198,7 +205,10 @@ h3 { font-size: clamp(1.8rem, 1.2rem + 1.7vw, 3rem); line-height: 1.1; }
 .cv-head p { max-width: 27em; margin-top: 0.8rem; }
 .cv-list { margin: clamp(0.8rem, 2.6vh, 1.7rem) 0; }
 .cv-list button { display: block; padding: 0.2em 0.6em 0.2em 0; font-size: clamp(1.35rem, min(0.9rem + 1.35vw, 4.1vh), 2.4rem); line-height: 1; }
-.cv-list .project-name { font-size: 1em; }
+.cv-list .project-name { position: relative; font-size: 1em; }
+/* The skill being read sits on a pill of glass, which moves with its name. */
+.cv-list .project-name::before { content: ''; position: absolute; z-index: -1; inset: -0.13em -0.42em -0.15em -0.6em; border-radius: 99px; background: linear-gradient(rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.42)); -webkit-backdrop-filter: blur(12px) saturate(1.4); backdrop-filter: blur(12px) saturate(1.4); box-shadow: inset 0 0 0 1px var(--rim), inset 0 -1px 1px rgb(27 36 80 / 0.06), 0 0 0 1px rgb(27 36 80 / 0.07), 0 1px 2px rgb(27 36 80 / 0.06), 0 12px 28px -14px rgb(27 36 80 / 0.32); opacity: 0; scale: 0.94; transition: opacity 0.45s, scale 0.7s var(--out); }
+.cv-list [data-on='true'] .project-name::before { opacity: 1; scale: 1; }
 .cv-show { align-self: stretch; display: flex; flex-direction: column; justify-content: center; min-height: 0; }
 .cv-show .stage { flex: 0 1 auto; height: min(58svh, 46vw); min-height: 0; }
 .cv-notes { display: grid; }
@@ -235,18 +245,23 @@ h3 { font-size: clamp(1.8rem, 1.2rem + 1.7vw, 3rem); line-height: 1.1; }
 .search[data-step='2'] .steps li:nth-child(3),
 .search[data-step='3'] .steps li:nth-child(4),
 .search[data-step='4'] .steps li:nth-child(5) { opacity: 1; visibility: visible; transform: none; filter: none; transition-delay: 0.14s; }
-.asks { border: 0; display: grid; justify-items: start; gap: 0.15rem; }
-.asks legend { font-size: 0.9rem; margin-bottom: 0.3rem; }
-.asks label { position: relative; cursor: pointer; line-height: 1.3; padding: 0.32em 0 0.32em 1.65em; color: var(--ink); }
+.asks { border: 0; display: grid; justify-items: start; gap: 0.4rem; }
+.asks legend { font-size: 0.9rem; margin-bottom: 0.4rem; }
+/* Each question is a chip of light glass; the one asked is frosted. */
+.asks label { position: relative; cursor: pointer; line-height: 1.3; text-wrap: balance; padding: 0.3em 0.8em 0.3em 1.95em; border-radius: 1.1em; background: rgb(255 255 255 / 0.28); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.6); color: var(--ink); transition: background 0.35s, box-shadow 0.35s; }
+.asks label:hover { background: rgb(255 255 255 / 0.42); }
+.asks label:has(:checked) { background: linear-gradient(rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.45)); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); box-shadow: inset 0 0 0 1px var(--rim), inset 0 -1px 1px rgb(27 36 80 / 0.06), 0 0 0 1px rgb(27 36 80 / 0.07), 0 1px 2px rgb(27 36 80 / 0.06), 0 12px 28px -14px rgb(27 36 80 / 0.34); }
 .asks input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
 .asks .short { display: none; }
-.asks label::before { content: ''; position: absolute; left: 0.05em; top: 0.5em; width: 0.94em; height: 0.94em; border: 1.4px solid #9aa0ae; border-radius: 50%; transition: border 0.35s var(--out); }
+.asks label::before { content: ''; position: absolute; left: 0.62em; top: calc(50% - 0.47em); width: 0.94em; height: 0.94em; border: 1.4px solid #9aa0ae; border-radius: 50%; transition: border 0.35s var(--out); }
 .asks label:hover::before { border-color: #8b3fe6; }
 .asks label:has(:checked)::before { border: 0.3em solid #8b3fe6; }
-.asks label:has(:focus-visible) { outline: 2px solid #8b3fe6; outline-offset: 3px; border-radius: 4px; }
+.asks label:has(:focus-visible) { outline: 2px solid #8b3fe6; outline-offset: 3px; }
+/* The labels among the dots are small pills of glass. */
+.group > span, .result > span { padding: 0.24em 0.75em; border-radius: 99px; background: linear-gradient(rgb(255 255 255 / 0.78), rgb(255 255 255 / 0.45)); -webkit-backdrop-filter: blur(12px) saturate(1.4); backdrop-filter: blur(12px) saturate(1.4); box-shadow: inset 0 0 0 1px var(--rim), inset 0 -1px 1px rgb(27 36 80 / 0.06), 0 0 0 1px rgb(27 36 80 / 0.06), 0 1px 2px rgb(27 36 80 / 0.06), 0 10px 24px -14px rgb(27 36 80 / 0.3); }
 .group > span { transform: translate(-50%, -50%); font-weight: 500; font-size: 0.95rem; color: var(--ink); }
-.result > span { transform: translate(2rem, -50%); font-size: 1.08rem; color: var(--ink); }
-.result.ask > span { width: max-content; max-width: 40vw; font-weight: 600; line-height: 1.25; white-space: normal; }
+.result > span { transform: translate(1.6rem, -50%); font-size: 1.08rem; color: var(--ink); }
+.result.ask > span { width: max-content; max-width: 40vw; border-radius: 0.9rem; font-weight: 600; line-height: 1.25; white-space: normal; }
 .answer { position: absolute; left: 14%; right: 0; bottom: 4%; max-width: 27em; min-height: 3.1em; }
 .answer span { opacity: 0; filter: blur(4px); transition: opacity 0.35s, filter 0.35s; }
 .answer span[data-on='true'] { opacity: 1; filter: none; }
@@ -366,19 +381,38 @@ h3 { font-size: clamp(1.8rem, 1.2rem + 1.7vw, 3rem); line-height: 1.1; }
 /* Two narrow columns */
 @media (min-width: 801px) and (max-width: 1100px) {
   .pin h2, .search h2 { font-size: clamp(2rem, min(4.4vw, 9vh), 4rem); }
+  .facts { gap: 0.6rem 1.2rem; } /* the two figures stay side by side */
+  .facts li { max-width: 8.6em; }
+}
+@media (min-width: 801px) and (max-width: 1100px) and (max-height: 700px) {
+  .facts { flex-wrap: nowrap; gap: 1rem; }
+  .facts li { flex: 1; max-width: none; font-size: 0.9rem; }
+  .facts b { font-size: 2rem; }
 }
 
 /* Short windows */
 @media (max-height: 760px) and (min-width: 801px) {
-  .pin { padding: 3.9rem var(--gut) 4.9rem; }
+  .pin { padding: 3.9rem var(--gut) 5.4rem; }
   .copy h2 + p { margin-top: 1rem; }
   .steps { margin-top: 1rem; min-height: 4.6em; }
   .facts { margin-top: 1.2rem; }
-  .asks { gap: 0; }
+  .asks { gap: 0.3rem; }
   .cv-list button { padding-block: 0.16em; }
   .did { font-size: 0.94rem; }
   .kit { margin-top: 0.4rem; font-size: clamp(1.1rem, 0.8rem + 0.72vw, 1.5rem); }
   .used { margin-top: 0.5rem; font-size: 0.94rem; }
+}
+/* Too short for the CV's intro as well: the eight skills and the links need the room, as on phones. */
+@media (max-height: 660px) and (min-width: 801px) {
+  .cv-head p { display: none; }
+}
+/* Shorter still: smaller headings and figures, so each scene fits between the bar and the dock. */
+@media (max-height: 600px) and (min-width: 801px) {
+  .checkin h2, .search h2 { font-size: clamp(1.8rem, min(1rem + 2.6vw, 6.6vh), 3.6rem); }
+  .copy > p, .asks label { font-size: 0.95rem; }
+  .facts b { font-size: 2.2rem; }
+  .steps { min-height: 4.2em; }
+  .asks legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* still read out */
 }
 
 /* Phones ------------------------------------------------------------------------------------------------------------------------------- */
@@ -407,10 +441,10 @@ h3 { font-size: clamp(1.8rem, 1.2rem + 1.7vw, 3rem); line-height: 1.1; }
   .tag > span { --tip-x: 24%; transform: translate(-24%, 1.1rem); }
   .steps { min-height: 4.3em; margin-top: 0.8rem; }
   .steps li { font-size: 1em; }
-  .asks { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
+  .asks { display: flex; flex-wrap: wrap; gap: 0.4rem 0.5rem; }
   .asks legend, .asks .long { display: none; }
   .asks .short { display: inline; }
-  .asks label { font-size: 0.92rem; padding-left: 1.5em; }
+  .asks label { font-size: 0.92rem; padding-left: 1.95em; }
   .result > span { font-size: 0.95rem; transform: translate(1.3rem, -50%); }
   .result.ask > span { max-width: 74vw; font-size: 0.93rem; }
   .answer { position: static; min-height: 3em; font-size: 0.93rem; line-height: 1.45; }
