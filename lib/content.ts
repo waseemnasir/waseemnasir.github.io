@@ -324,6 +324,7 @@ export const certificates = [
   { what: 'Claude Code in Action', who: 'Anthropic, May 2026' },
   { what: 'Introduction to Agent Skills', who: 'Anthropic, May 2026' },
   { what: 'Yellow Belt Mastery, Project Matrix', who: 'TMC’s AI enablement program, July 2026' },
+  { what: 'Artificial Intelligence & Machine Learning', who: 'PNY Trainings, Lahore, November 2020' },
 ]
 
 export const awards = [
