@@ -43,7 +43,7 @@ export function ResumeSearch() {
         <div className="copy">
           <Title>A search that goes by meaning.</Title>
           <Reveal delay={0.25}>
-            This is Resume Assistant, a chatbot I built for an HR team. SmartHire, a client project, finds people by meaning too.
+            This is Resume Assistant, the search our team at TMC built for HR. SmartHire, a client project, finds people by meaning too.
           </Reveal>
           <ol className="steps">
             {steps.map((s) => (
